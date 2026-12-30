@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8101:8101"
+    volumes:
+      - runs:/data
+volumes:
+  runs:
