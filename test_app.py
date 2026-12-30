@@ -17,5 +17,15 @@ class LabTests(unittest.TestCase):
             self.assertIn('enregistrée',app.view('/run',{'scenario':'all'},True)[2])
             self.assertEqual(len(json.loads(app.view('/export.json',{},False)[2])),10)
             self.assertEqual(len(app.view('/export.csv',{},False)[2].splitlines()),11)
+    def test_rule_ignores_near_threshold_and_wrong_platform(self):
+        batch = app.events('auth')
+        self.assertFalse(app.detect('auth',batch[:-1],'improved'))
+        wrong = [{**entry,'platform':'wrong'} for entry in batch]
+        self.assertFalse(app.detect('auth',wrong,'improved'))
+        self.assertTrue(app.detect('auth',batch,'improved'))
+
+    def test_csv_escapes_spreadsheet_formula_prefix(self):
+        self.assertIn("'=1+1",app.export([{'scenario':'=1+1'}],'csv')[1])
+
     def test_unknown_scenario(self):
         self.assertEqual(app.view('/run',{'scenario':'bad'},True)[0],404)
