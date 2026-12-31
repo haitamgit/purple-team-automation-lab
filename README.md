@@ -1,5 +1,7 @@
 # Purple Team Automation Lab
 
+[Objectif et contribution](https://haitamgit.github.io/cybersecurity-learning-portfolio/01-Laboratoires/Purple-Team/Contribution.html) · [Résultats et figures](https://haitamgit.github.io/cybersecurity-learning-portfolio/01-Laboratoires/Purple-Team/index.html) · [Rapport PDF](https://haitamgit.github.io/cybersecurity-learning-portfolio/01-Laboratoires/Purple-Team/Rapport.pdf)
+
 Replay synthetic Windows and Linux event batches against two rule profiles and persist results in SQLite.
 
 ## Run locally
